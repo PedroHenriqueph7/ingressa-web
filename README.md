@@ -1,6 +1,7 @@
 # ingressa web
 
 Frontend da plataforma **ingressa**. A aplicação apresenta uma vitrine de eventos, permite filtrar o catálogo e exibe informações e disponibilidade de cada evento. Se trata de um projeto de estudos pensando em simular uma plataforma com alto fluxo de vendas de Ingressos de cidades de todo o Brasil, com diversos tipos de categorias como Stand-ups, Teatro e Shows. Em desenvolvimento o Fluxo de Vendas
+Backend responsavel por fornecer as APIs e infra da Plataforma se encontra aqui: https://github.com/PedroHenriqueph7/ticketing_sales_platform_services
 
 ## Funcionalidades
 
