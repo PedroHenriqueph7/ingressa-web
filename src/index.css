@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-primary: #5b35f5;
+  --color-brand-primary-hover: #4a2ee0;
+  --color-brand-soft: #efecff;
+  --color-accent-badge: #ffb000;
+  --color-surface-page: #f5f6fa;
+  --color-surface-card: #ffffff;
+  --color-text-primary: #151525;
+  --color-text-secondary: #69697a;
+  --color-border-subtle: #e1e2ea;
+  --color-status-success: #10b981;
+
+  --font-sans: Inter, system-ui, sans-serif;
+
+  --radius-button: 12px;
+  --radius-card: 18px;
+  --radius-banner: 24px;
+  --radius-pill: 999px;
+
+  --shadow-card: 0 6px 24px rgb(24 24 42 / 4%);
+  --shadow-mobile-action: 0 10px 28px rgb(21 21 37 / 14%);
+}
+
+:root {
+  font-family: var(--font-sans);
+  color: var(--color-text-primary);
+  background: var(--color-surface-page);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
