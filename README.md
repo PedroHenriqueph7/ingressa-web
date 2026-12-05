@@ -1,75 +1,98 @@
-# React + TypeScript + Vite
+# ingressa web
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Frontend responsivo para descoberta de eventos e consulta de ingressos da plataforma **ingressa**. A aplicação apresenta uma vitrine de eventos, permite filtrar o catálogo e exibe informações e disponibilidade de cada evento a partir de uma API.
 
-Currently, two official plugins are available:
+## Funcionalidades
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Vitrine com banners de eventos em destaque e catálogo paginado.
+- Busca por texto e filtros por cidade e categoria, sincronizados com a URL.
+- Categorias carregadas da API. As cidades são extraídas dos cards retornados na página atual, portanto a lista pode não incluir todas as cidades disponíveis.
+- Página de detalhes com data, local, descrição, políticas e informações do lote de ingressos, quando disponíveis.
+- Exibição dos estados de venda, incluindo vendas em breve e ingressos indisponíveis.
+- Interface adaptada para desktop e celular, com estados de carregamento, erro e conteúdo vazio.
 
-## React Compiler
+> **Escopo atual:** o projeto cobre a descoberta e a consulta de eventos. O botão de compra na página de detalhes ainda não está integrado a um fluxo de checkout.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tecnologias
 
-## Expanding the ESLint configuration
+- React e TypeScript
+- Vite e Tailwind CSS
+- React Router e TanStack Query
+- Axios
+- Vitest, Testing Library e Playwright
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Como executar
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### Pré-requisitos
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+- Node.js e npm compatíveis com as dependências do projeto.
+- API da ingressa em execução para carregar eventos e categorias. Por padrão, o servidor de desenvolvimento encaminha requisições `/api` para `http://localhost:8080`.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### Instalação e desenvolvimento
 
+Na pasta do projeto, execute:
+
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Abra o endereço informado pelo Vite no terminal, normalmente `http://localhost:5173`.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### Configuração da API
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+A variável opcional `VITE_API_BASE_URL` define a URL base usada pelo cliente HTTP. O arquivo [`.env.example`](.env.example) contém um exemplo. Com a variável vazia, as requisições usam a mesma origem e, no desenvolvimento, passam pelo proxy do Vite.
 
+Para usar outra origem, crie um arquivo `.env` com, por exemplo:
+
+```dotenv
+VITE_API_BASE_URL=http://localhost:8080
 ```
+
+Nesse caso, configure CORS no backend para permitir a origem do frontend. O proxy descrito acima funciona no servidor de desenvolvimento; em produção ou na prévia, configure a URL da API ou um proxy no servidor de hospedagem.
+
+## Integração com a API
+
+| Endpoint | Uso |
+| --- | --- |
+| `GET /api/v1/events/banners` | Eventos em destaque |
+| `GET /api/v1/events` | Catálogo paginado; aceita `city`, `categoryId`, `q` e `page` |
+| `GET /api/v1/events/{eventId}` | Detalhes e informações de venda do evento |
+| `GET /api/v1/categories` | Categorias disponíveis para o filtro |
+
+O formato esperado dos dados está definido em [`catalog.dtos.ts`](src/features/catalog/api/catalog.dtos.ts).
+
+## Comandos
+
+| Comando | Descrição |
+| --- | --- |
+| `npm run dev` | Inicia o servidor de desenvolvimento |
+| `npm run build` | Executa a verificação de tipos e gera a versão de produção em `dist` |
+| `npm run preview` | Serve localmente a versão gerada pelo build |
+| `npm run lint` | Executa o ESLint |
+| `npm test` | Executa os testes com Vitest |
+| `npm run test:e2e` | Executa os testes de ponta a ponta com Playwright |
+
+Para executar os testes E2E pela primeira vez, instale o navegador usado pelo Playwright:
+
+```bash
+npx playwright install chromium
+npm run test:e2e
+```
+
+Os testes E2E usam respostas simuladas para a API e iniciam o servidor de desenvolvimento automaticamente, conforme [`playwright.config.ts`](playwright.config.ts).
+
+## Estrutura do projeto
+
+```text
+src/
+  app/                 Rotas e providers
+  features/catalog/    API, componentes, hooks, modelos e páginas do catálogo
+  shared/              Componentes, layout e utilitários compartilhados
+  assets/              Imagens e ícones
+e2e/                   Testes de ponta a ponta e fixtures
+public/                Arquivos públicos
+sdd/                   Documentação de especificação e design
+```
+
+As rotas principais são `/`, para a vitrine, e `/events/:eventId`, para os detalhes de um evento.
