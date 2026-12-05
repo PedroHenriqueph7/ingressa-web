@@ -1,12 +1,12 @@
 # ingressa web
 
-Frontend responsivo para descoberta de eventos e consulta de ingressos da plataforma **ingressa**. A aplicação apresenta uma vitrine de eventos, permite filtrar o catálogo e exibe informações e disponibilidade de cada evento a partir de uma API.
+Frontend responsivo para descoberta de eventos e consulta de ingressos da plataforma **ingressa**. A aplicação apresenta uma vitrine de eventos, permite filtrar o catálogo e exibe informações e disponibilidade de cada evento.
 
 ## Funcionalidades
 
 - Vitrine com banners de eventos em destaque e catálogo paginado.
 - Busca por texto e filtros por cidade e categoria, sincronizados com a URL.
-- Categorias carregadas da API. As cidades são extraídas dos cards retornados na página atual, portanto a lista pode não incluir todas as cidades disponíveis.
+- Categorias carregadas da API. As cidades são extraídas dos cards retornados na página atual
 - Página de detalhes com data, local, descrição, políticas e informações do lote de ingressos, quando disponíveis.
 - Exibição dos estados de venda, incluindo vendas em breve e ingressos indisponíveis.
 - Interface adaptada para desktop e celular, com estados de carregamento, erro e conteúdo vazio.
